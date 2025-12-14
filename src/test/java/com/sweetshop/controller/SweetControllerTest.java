@@ -61,5 +61,23 @@ public class SweetControllerTest
                 .andExpect(jsonPath("$.size()").value(2))
                 .andExpect(jsonPath("$[0].name").value("ladoo"));
     }
+    
+    @Test
+    void shouldSearchSweetsByName() throws Exception 
+    {
+
+        List<Sweet> sweets = List.of(
+                new Sweet(1L, "ladoo", "indian", 10.0, 50)
+        );
+
+        when(sweetService.searchSweets("ladoo", null, null, null))
+                .thenReturn(sweets);
+
+        mockMvc.perform(get("/api/sweets/search")
+                .param("name", "ladoo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size()").value(1))
+                .andExpect(jsonPath("$[0].name").value("ladoo"));
+    }
 
 }
