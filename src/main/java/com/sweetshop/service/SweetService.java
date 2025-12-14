@@ -92,5 +92,39 @@ public class SweetService
 
 		    return sRepo.save(existingSweet);
 	 }
+	 
+	 public Sweet purchaseSweet(Long id, int quantity) {
+
+		    Sweet sweet = sRepo.findById(id);
+
+		    if (sweet == null) {
+		        throw new IllegalArgumentException("Sweet not found");
+		    }
+		    if (quantity <= 0) {
+		        throw new IllegalArgumentException("Invalid quantity");
+		    }
+		    if (sweet.getQuantity() < quantity) {
+		        throw new IllegalArgumentException("Insufficient stock");
+		    }
+
+		    sweet.setQuantity(sweet.getQuantity() - quantity);
+		    return sRepo.save(sweet);
+		}
+
+		public Sweet restockSweet(Long id, int quantity) {
+
+		    Sweet sweet = sRepo.findById(id);
+
+		    if (sweet == null) {
+		        throw new IllegalArgumentException("Sweet not found");
+		    }
+		    if (quantity <= 0) {
+		        throw new IllegalArgumentException("Invalid quantity");
+		    }
+
+		    sweet.setQuantity(sweet.getQuantity() + quantity);
+		    return sRepo.save(sweet);
+		}
+
 
 }

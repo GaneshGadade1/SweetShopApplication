@@ -61,5 +61,26 @@ public class SweetController
     	Sweet updated=sweetService.updateSweet(id, sweet);
     	return ResponseEntity.ok(updated);
     }
+    
+    @PostMapping("/{id}/purchase")
+    public ResponseEntity<Sweet> purchaseSweet(
+            @PathVariable Long id,
+            @RequestParam int quantity)
+    {
+
+        Sweet updated = sweetService.purchaseSweet(id, quantity);
+        return ResponseEntity.ok(updated);
+    }
+
+    @PostMapping("/{id}/restock")
+    public ResponseEntity<Sweet> restockSweet(
+            @PathVariable Long id,
+            @RequestParam int quantity)
+    {
+
+        Sweet updated = sweetService.restockSweet(id, quantity);
+        return ResponseEntity.ok(updated);
+    }
+
 
 }
