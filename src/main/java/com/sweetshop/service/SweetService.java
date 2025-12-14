@@ -1,5 +1,6 @@
 package com.sweetshop.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.sweetshop.model.Sweet;
@@ -27,5 +28,37 @@ public class SweetService
 	 public List<Sweet> getAllSweets() 
 	 {
 	        return sRepo.findAll();
+	 }
+	 
+	 public List<Sweet>searchSweets(String name,String category,Double minPrice,Double maxPrice)
+	 {
+
+		    List<Sweet> allSweets = sRepo.findAll();
+		    List<Sweet> result = new ArrayList<>();
+
+		 
+		 for(Sweet sweet:allSweets)
+		 {
+			 if(name!=null && !sweet.getName().equalsIgnoreCase(name))
+			 {
+				 continue;
+			 }
+			 if(category!=null && !sweet.getCategory().equalsIgnoreCase(category))
+			 {
+				 continue;
+			 }
+			 if (minPrice != null && sweet.getPrice() < minPrice) 
+			 {
+		         continue;
+		     }
+
+		     if (maxPrice != null && sweet.getPrice() > maxPrice) 
+		     {
+		            continue;
+		     }
+		     
+		     result.add(sweet);
+		 }
+		 return result;
 	 }
 }
