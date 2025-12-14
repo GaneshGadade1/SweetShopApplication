@@ -2,6 +2,7 @@ package com.sweetshop.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -37,6 +38,17 @@ public class SweetServiceTest
 		Sweet result=sweetService.addSweet(sweet);
 		assertNotNull(result.getId());
 		assertEquals("ladoo", result.getName());
+	}
+	
+	@Test
+	void shouldThrowExceptionPriceIsNegative()
+	{
+		Sweet sweet=new Sweet(null,"barfi","indian",-10.0,10);
+		
+		IllegalArgumentException ex=assertThrows(IllegalArgumentException.class, 
+				()-> sweetService.addSweet(sweet));
+		
+		assertEquals("price or quantity can not be negative:", ex.getMessage());
 	}
 	
 }
