@@ -1,12 +1,7 @@
 package com.sweetshop.repository;
 
-import java.util.List;
-
+import org.springframework.data.jpa.repository.JpaRepository;
 import com.sweetshop.model.Sweet;
 
-public interface ISweetRepository {
-    Sweet save(Sweet sweet);
-    List<Sweet> findAll();
-    Sweet findById(Long id);
-    void deleteById(Long id);
+public interface ISweetRepository extends JpaRepository<Sweet, Long> {
 }

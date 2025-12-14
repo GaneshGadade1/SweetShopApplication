@@ -3,128 +3,126 @@ package com.sweetshop.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.sweetshop.model.Sweet;
 import com.sweetshop.repository.ISweetRepository;
 
-public class SweetService 
-{
-	private ISweetRepository sRepo;
-	
-	
-	 public SweetService(ISweetRepository sRepo) 
-	 {
-	        this.sRepo = sRepo;
-	 }
-	 
-	 public Sweet addSweet(Sweet sweet) 
-	 {
-		 if(sweet.getPrice()<0 || sweet.getQuantity()<0)
-		 {
-			 throw new IllegalArgumentException("price or quantity can not be negative:");
-		 }
-		 return sRepo.save(sweet);
-	 }
-	 
-	 public List<Sweet> getAllSweets() 
-	 {
-	        return sRepo.findAll();
-	 }
-	 
-	 public List<Sweet>searchSweets(String name,String category,Double minPrice,Double maxPrice)
-	 {
+@Service
+@Transactional
+public class SweetService {
 
-		    List<Sweet> allSweets = sRepo.findAll();
-		    List<Sweet> result = new ArrayList<>();
+    private final ISweetRepository sRepo;
 
-		 
-		 for(Sweet sweet:allSweets)
-		 {
-			 if(name!=null && !sweet.getName().equalsIgnoreCase(name))
-			 {
-				 continue;
-			 }
-			 if(category!=null && !sweet.getCategory().equalsIgnoreCase(category))
-			 {
-				 continue;
-			 }
-			 if (minPrice != null && sweet.getPrice() < minPrice) 
-			 {
-		         continue;
-		     }
+    public SweetService(ISweetRepository sRepo) 
+    {
+        this.sRepo = sRepo;
+    }
 
-		     if (maxPrice != null && sweet.getPrice() > maxPrice) 
-		     {
-		            continue;
-		     }
-		     
-		     result.add(sweet);
-		 }
-		 return result;
-	 }
-	 
-	 public void deleteSweetById(Long id)
-	 {
-		 Sweet sweet = sRepo.findById(id);
-		 if (sweet == null) 
-		 {
-		        throw new IllegalArgumentException("Sweet not found");
-		 }
+    /* ================= ADD ================= */
+    public Sweet addSweet(Sweet sweet)
+    {
+        if (sweet.getPrice() < 0 || sweet.getQuantity() < 0) 
+        {
+            throw new IllegalArgumentException("Price or quantity cannot be negative");
+        }
+        return sRepo.save(sweet);
+    }
 
-		    sRepo.deleteById(id);
-		}
+    /* ================= GET ALL ================= */
+    public List<Sweet> getAllSweets() 
+    {
+        return sRepo.findAll();
+    }
 
-	 public Sweet updateSweet(Long sweetId, Sweet updatedSweet) 
-	 {
-		 Sweet existingSweet = sRepo.findById(sweetId);
+    /* ================= UPDATE ================= */
+    public Sweet updateSweet(Long id, Sweet updatedSweet) 
+    {
 
-		    if (existingSweet == null) {
-		        throw new IllegalArgumentException("Sweet not found");
-		    }
+        Sweet existing = sRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Sweet not found"));
 
-		    if (updatedSweet.getPrice() < 0 || updatedSweet.getQuantity() < 0) {
-		        throw new IllegalArgumentException("price or quantity can not be negative:");
-		    }
+        if (updatedSweet.getPrice() < 0 || updatedSweet.getQuantity() < 0) {
+            throw new IllegalArgumentException("Price or quantity cannot be negative");
+        }
 
-		    existingSweet.setName(updatedSweet.getName());
-		    existingSweet.setCategory(updatedSweet.getCategory());
-		    existingSweet.setPrice(updatedSweet.getPrice());
-		    existingSweet.setQuantity(updatedSweet.getQuantity());
+        existing.setName(updatedSweet.getName());
+        existing.setCategory(updatedSweet.getCategory());
+        existing.setPrice(updatedSweet.getPrice());
+        existing.setQuantity(updatedSweet.getQuantity());
 
-		    return sRepo.save(existingSweet);
-	 }
-	 
-	 public Sweet purchaseSweet(Long id, int quantity) {
+        return sRepo.save(existing); // ✅ persisted
+    }
 
-		    Sweet sweet = sRepo.findById(id);
+    /* ================= PURCHASE ================= */
+    public Sweet purchaseSweet(Long id, int quantity) 
+    {
 
-		    if (sweet == null) {
-		        throw new IllegalArgumentException("Sweet not found");
-		    }
-		    if (quantity <= 0) {
-		        throw new IllegalArgumentException("Invalid quantity");
-		    }
-		    if (sweet.getQuantity() < quantity) {
-		        throw new IllegalArgumentException("Insufficient stock");
-		    }
+        Sweet sweet = sRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Sweet not found"));
 
-		    sweet.setQuantity(sweet.getQuantity() - quantity);
-		    return sRepo.save(sweet);
-		}
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Invalid quantity");
+        }
 
-		public Sweet restockSweet(Long id, int quantity) {
+        if (sweet.getQuantity() < quantity) {
+            throw new IllegalArgumentException("Insufficient stock");
+        }
 
-		    Sweet sweet = sRepo.findById(id);
+        sweet.setQuantity(sweet.getQuantity() - quantity);
 
-		    if (sweet == null) {
-		        throw new IllegalArgumentException("Sweet not found");
-		    }
-		    if (quantity <= 0) {
-		        throw new IllegalArgumentException("Invalid quantity");
-		    }
+        return sRepo.save(sweet); // ✅ persists quantity change
+    }
 
-		    sweet.setQuantity(sweet.getQuantity() + quantity);
-		    return sRepo.save(sweet);
-		}
+    /* ================= RESTOCK ================= */
+    public Sweet restockSweet(Long id, int quantity) 
+    {
 
+        Sweet sweet = sRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Sweet not found"));
 
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Invalid quantity");
+        }
+
+        sweet.setQuantity(sweet.getQuantity() + quantity);
+
+        return sRepo.save(sweet); // ✅ persists quantity change
+    }
+
+    /* ================= DELETE ================= */
+    public void deleteSweetById(Long id) {
+        if (!sRepo.existsById(id)) {
+            throw new IllegalArgumentException("Sweet not found");
+        }
+        sRepo.deleteById(id);
+    }
+
+    /* ================= SEARCH ================= */
+    public List<Sweet> searchSweets(String name, String category,
+                                   Double minPrice, Double maxPrice) 
+    {
+
+        List<Sweet> all = sRepo.findAll();
+        List<Sweet> result = new ArrayList<>();
+
+        for (Sweet sweet : all) {
+
+            if (name != null && !sweet.getName().equalsIgnoreCase(name))
+                continue;
+
+            if (category != null && !sweet.getCategory().equalsIgnoreCase(category))
+                continue;
+
+            if (minPrice != null && sweet.getPrice() < minPrice)
+                continue;
+
+            if (maxPrice != null && sweet.getPrice() > maxPrice)
+                continue;
+
+            result.add(sweet);
+        }
+        return result;
+    }
 }

@@ -1,14 +1,23 @@
 package com.sweetshop.model;
 
+import jakarta.persistence.*;
 import lombok.Data;
 
+@Entity
+@Table(name = "sweets")
 @Data
 public class Sweet {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
     private String category;
     private double price;
     private int quantity;
+
+    public Sweet() {}
 
     public Sweet(Long id, String name, String category, double price, int quantity) {
         this.id = id;
@@ -18,11 +27,5 @@ public class Sweet {
         this.quantity = quantity;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
+    // getters & setters
 }
