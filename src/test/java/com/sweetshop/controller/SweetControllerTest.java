@@ -4,6 +4,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -91,6 +92,23 @@ public class SweetControllerTest
 
         mockMvc.perform(delete("/api/sweets/{id}", sweetId))
                 .andExpect(status().isNoContent());
+    }
+    @Test
+    void shouldUpdateSweetDeatils()
+    {
+    	Long sweetId=1L;
+    	
+    	Sweet input=new Sweet(null, "kajukatli","indian",20.0, 40);
+    	Sweet updated=new Sweet(1L, "kajukatli","indian",20.0, 40);
+    	
+    	when(sweetService.updateSweet(sweetId, input)).thenReturn(updated);
+
+        mockMvc.perform(put("/api/sweets/{id}", sweetId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(input)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("kaju katli"))
+                .andExpect(jsonPath("$.price").value(20.0));
     }
 
 }
