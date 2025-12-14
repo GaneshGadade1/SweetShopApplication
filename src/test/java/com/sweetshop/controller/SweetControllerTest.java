@@ -17,6 +17,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sweetshop.model.Sweet;
 import com.sweetshop.service.SweetService;
@@ -94,7 +95,7 @@ public class SweetControllerTest
                 .andExpect(status().isNoContent());
     }
     @Test
-    void shouldUpdateSweetDeatils()
+    void shouldUpdateSweetDeatils() throws JsonProcessingException, Exception
     {
     	Long sweetId=1L;
     	
@@ -107,7 +108,7 @@ public class SweetControllerTest
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(input)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value("kaju katli"))
+                .andExpect(jsonPath("$.name").value("kajukatli"))
                 .andExpect(jsonPath("$.price").value(20.0));
     }
 

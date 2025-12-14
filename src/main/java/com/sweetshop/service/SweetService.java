@@ -73,4 +73,24 @@ public class SweetService
 		    sRepo.deleteById(id);
 		}
 
+	 public Sweet updateSweet(Long sweetId, Sweet updatedSweet) 
+	 {
+		 Sweet existingSweet = sRepo.findById(sweetId);
+
+		    if (existingSweet == null) {
+		        throw new IllegalArgumentException("Sweet not found");
+		    }
+
+		    if (updatedSweet.getPrice() < 0 || updatedSweet.getQuantity() < 0) {
+		        throw new IllegalArgumentException("price or quantity can not be negative:");
+		    }
+
+		    existingSweet.setName(updatedSweet.getName());
+		    existingSweet.setCategory(updatedSweet.getCategory());
+		    existingSweet.setPrice(updatedSweet.getPrice());
+		    existingSweet.setQuantity(updatedSweet.getQuantity());
+
+		    return sRepo.save(existingSweet);
+	 }
+
 }

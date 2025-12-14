@@ -5,6 +5,7 @@ import com.sweetshop.service.SweetService;
 
 import java.util.List;
 
+import org.springframework.boot.diagnostics.FailureAnalysisReporter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -52,6 +53,13 @@ public class SweetController
     {
     	sweetService.deleteSweetById(id);
     	return ResponseEntity.noContent().build();
+    }
+    
+    @PutMapping("/{id}")
+    public ResponseEntity<Sweet> updateSweet(@PathVariable Long id,@RequestBody Sweet sweet)
+    {	
+    	Sweet updated=sweetService.updateSweet(id, sweet);
+    	return ResponseEntity.ok(updated);
     }
 
 }
