@@ -3,7 +3,10 @@ package com.sweetshop.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
+
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -50,5 +53,20 @@ public class SweetServiceTest
 		
 		assertEquals("price or quantity can not be negative:", ex.getMessage());
 	}
+	
+//	@Test
+//	void shouldDecreaseQuantityWhenSweetIsPurchased() 
+//	{
+//
+//	    Sweet sweet = new Sweet(1L, "ladoo", "indian", 10.0, 5);
+//
+//	    when(sweetRepository.findById(1L)).thenReturn(Optional.of(sweet));
+//	    when(sweetRepository.save(any(Sweet.class))).thenAnswer(i -> i.getArgument(0));
+//
+//	    Sweet result = sweetService.purchaseSweet(1L, 2);
+//
+//	    assertEquals(3, result.getQuantity());
+//	}
+
 	
 }
