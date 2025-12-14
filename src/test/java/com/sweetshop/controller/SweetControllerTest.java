@@ -111,5 +111,34 @@ public class SweetControllerTest
                 .andExpect(jsonPath("$.name").value("kajukatli"))
                 .andExpect(jsonPath("$.price").value(20.0));
     }
+    
+    @Test
+    void shouldPurchaseSweet() throws Exception 
+    {
+        Long sweetId = 1L;
+        Sweet updated = new Sweet(1L, "ladoo", "indian", 10.0, 45);
+
+        when(sweetService.purchaseSweet(sweetId, 5)).thenReturn(updated);
+
+        mockMvc.perform(post("/api/sweets/{id}/purchase", sweetId)
+                .param("quantity", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.quantity").value(45));
+    }
+
+    @Test
+    void shouldRestockSweet() throws Exception 
+    {
+        Long sweetId = 1L;
+        Sweet updated = new Sweet(1L, "ladoo", "indian", 10.0, 60);
+
+        when(sweetService.restockSweet(sweetId, 10)).thenReturn(updated);
+
+        mockMvc.perform(post("/api/sweets/{id}/restock", sweetId)
+                .param("quantity", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.quantity").value(60));
+    }
+
 
 }
