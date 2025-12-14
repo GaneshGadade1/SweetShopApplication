@@ -1,5 +1,7 @@
 package com.sweetshop.service;
 
+import java.util.List;
+
 import com.sweetshop.model.Sweet;
 import com.sweetshop.repository.ISweetRepository;
 
@@ -20,6 +22,10 @@ public class SweetService
 			 throw new IllegalArgumentException("price or quantity can not be negative:");
 		 }
 		 return sRepo.save(sweet);
- 
+	 }
+	 
+	 public List<Sweet> getAllSweets() 
+	 {
+	        return sRepo.findAll();
 	 }
 }

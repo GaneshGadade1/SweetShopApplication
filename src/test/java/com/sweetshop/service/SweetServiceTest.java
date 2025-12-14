@@ -5,7 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -54,19 +58,22 @@ public class SweetServiceTest
 		assertEquals("price or quantity can not be negative:", ex.getMessage());
 	}
 	
-//	@Test
-//	void shouldDecreaseQuantityWhenSweetIsPurchased() 
-//	{
-//
-//	    Sweet sweet = new Sweet(1L, "ladoo", "indian", 10.0, 5);
-//
-//	    when(sweetRepository.findById(1L)).thenReturn(Optional.of(sweet));
-//	    when(sweetRepository.save(any(Sweet.class))).thenAnswer(i -> i.getArgument(0));
-//
-//	    Sweet result = sweetService.purchaseSweet(1L, 2);
-//
-//	    assertEquals(3, result.getQuantity());
-//	}
-
 	
+	@Test
+	void shouldReturnAllSweets()
+	{
+
+	    List<Sweet> sweets = List.of(
+	            new Sweet(1L, "ladoo", "indian", 10.0, 50),
+	            new Sweet(2L, "barfi", "indian", 15.0, 30)
+	    );
+
+	    when(sweetRepository.findAll()).thenReturn(sweets);
+
+	    List<Sweet> result = sweetService.getAllSweets();
+
+	    assertEquals(2, result.size());
+	    assertEquals("ladoo", result.get(0).getName());
+	}
+
 }
