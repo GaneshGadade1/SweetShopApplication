@@ -1,5 +1,7 @@
 package com.sweetshop.controller;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -78,6 +80,17 @@ public class SweetControllerTest
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.size()").value(1))
                 .andExpect(jsonPath("$[0].name").value("ladoo"));
+    }
+    
+    @Test
+    void shouldDeleteSweetById() throws Exception 
+    {
+        Long sweetId = 1L;
+        // service method does nothing, just verifies call
+        doNothing().when(sweetService).deleteSweetById(sweetId);
+
+        mockMvc.perform(delete("/api/sweets/{id}", sweetId))
+                .andExpect(status().isNoContent());
     }
 
 }
