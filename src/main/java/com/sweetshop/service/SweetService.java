@@ -8,13 +8,14 @@ public class SweetService
 	private ISweetRepository sRepo;
 	
 	
-	 public SweetService(ISweetRepository sweetRepository) 
+	 public SweetService(ISweetRepository sRepo) 
 	 {
-	        this.sRepo = sweetRepository;
+	        this.sRepo = sRepo;
 	 }
 	 
 	 public Sweet addSweet(Sweet sweet) 
 	 {
-	        return null;	 
+		 return sRepo.save(sweet);
+ 
 	 }
 }

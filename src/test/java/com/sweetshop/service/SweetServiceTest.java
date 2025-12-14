@@ -36,7 +36,7 @@ public class SweetServiceTest
 		
 		Sweet result=sweetService.addSweet(sweet);
 		assertNotNull(result.getId());
-		assertEquals("lodoo", result.getName());
+		assertEquals("ladoo", result.getName());
 	}
 	
 }
