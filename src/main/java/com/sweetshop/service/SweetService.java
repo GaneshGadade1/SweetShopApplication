@@ -61,4 +61,16 @@ public class SweetService
 		 }
 		 return result;
 	 }
+	 
+	 public void deleteSweetById(Long id)
+	 {
+		 Sweet sweet = sRepo.findById(id);
+		 if (sweet == null) 
+		 {
+		        throw new IllegalArgumentException("Sweet not found");
+		 }
+
+		    sRepo.deleteById(id);
+		}
+
 }

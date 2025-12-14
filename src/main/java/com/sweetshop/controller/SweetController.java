@@ -46,5 +46,12 @@ public class SweetController
                 sweetService.searchSweets(name, category, minPrice, maxPrice)
         );
     }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteSweet(@PathVariable Long id)
+    {
+    	sweetService.deleteSweetById(id);
+    	return ResponseEntity.noContent().build();
+    }
 
 }
