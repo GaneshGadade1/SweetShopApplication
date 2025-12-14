@@ -1,7 +1,12 @@
 package com.sweetshop.controller;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -40,4 +45,21 @@ public class SweetControllerTest
                 .content(objectMapper.writeValueAsString(input)))
                 .andExpect(status().isCreated());
     }
+    
+    @Test
+    void shouldReturnAllSweets() throws Exception {
+
+        List<Sweet> sweets = List.of(
+                new Sweet(1L, "ladoo", "indian", 10.0, 50),
+                new Sweet(2L, "barfi", "indian", 15.0, 30)
+        );
+
+        when(sweetService.getAllSweets()).thenReturn(sweets);
+
+        mockMvc.perform(get("/api/sweets"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size()").value(2))
+                .andExpect(jsonPath("$[0].name").value("ladoo"));
+    }
+
 }

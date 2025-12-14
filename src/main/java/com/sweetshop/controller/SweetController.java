@@ -3,6 +3,8 @@ package com.sweetshop.controller;
 import com.sweetshop.model.Sweet;
 import com.sweetshop.service.SweetService;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,5 +26,11 @@ public class SweetController
     {
         Sweet saved = sweetService.addSweet(sweet);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
+    }
+    
+    @GetMapping
+    public ResponseEntity<List<Sweet>> getAllSweets() 
+    {
+        return ResponseEntity.ok(sweetService.getAllSweets());
     }
 }
