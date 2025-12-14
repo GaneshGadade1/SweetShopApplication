@@ -15,6 +15,10 @@ public class SweetService
 	 
 	 public Sweet addSweet(Sweet sweet) 
 	 {
+		 if(sweet.getPrice()<0 || sweet.getQuantity()<0)
+		 {
+			 throw new IllegalArgumentException("price or quantity can not be negative:");
+		 }
 		 return sRepo.save(sweet);
  
 	 }

@@ -1,5 +1,8 @@
 package com.sweetshop.model;
 
+import lombok.Data;
+
+@Data
 public class Sweet {
     private Long id;
     private String name;
